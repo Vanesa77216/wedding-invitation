@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --dark-blue: #0B1D3A;
+    --navy-blue: #142850;
+    --burgundy: #6D1F3A;
+    --wine: #8B1E3F;
+    --gold: #D4AF37;
+    --white: #F8F8F8;
+}
+body{
+    background: var(--dark-blue);
+    color: var(--white);
+}
+/* body{ */
+/* background:#fff; */
+/* color:#333; */
+/* overflow-x:hidden; */
+/* } */
+
+section{
+padding:80px 20px;
+text-align:center;
+}
+
+/* .hero{ */
+/* height:100vh; */
+/* background:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200') */
+/* center/cover; */
+/* display:flex; */
+/* justify-content:center; */
+/* align-items:center; */
+/* flex-direction:column; */
+/* color:white; */
+/* position:relative; */
+/* } */
+
+.hero{
+    background:
+    linear-gradient(
+    rgba(11,29,58,.75),
+    rgba(109,31,58,.75)
+    ),
+    url(hero.jpg);
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.45);
+}
+
+.hero-content{
+z-index:2;
+animation:fadeIn 2s ease;
+}
+
+.hero h1{
+font-family:'Great Vibes',cursive;
+font-size:5rem;
+}
+
+.hero p{
+font-size:1.3rem;
+margin-top:15px;
+}
+
+.scroll{
+margin-top:25px;
+font-size:1.2rem;
+animation:bounce 2s infinite;
+}
+
+/* .countdown{ */
+/* background:#f8f8f8; */
+/* } */
+
+.countdown{
+    background: var(--navy-blue);
+}
+
+.box{
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(212,175,55,.3);
+    backdrop-filter: blur(10px);
+}
+
+.box h2{
+    color: var(--gold);
+}
+
+.timer{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+/* .box{ */
+/* background:white; */
+/* padding:20px; */
+/* border-radius:15px; */
+/* box-shadow:0 5px 15px rgba(0,0,0,.1); */
+/* width:120px; */
+/* } */
+/*  */
+/* .box h2{ */
+/* font-size:2rem; */
+/* } */
+
+.couple{
+background:#fff;
+}
+
+.images{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.images img{
+width:280px;
+height:380px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;
+}
+
+.images img:hover{
+transform:scale(1.05);
+}
+
+.details{
+background:#f7f7f7;
+}
+
+.details h2{
+margin-bottom:20px;
+}
+
+/* .card{ */
+/* max-width:600px; */
+/* margin:auto; */
+/* padding:30px; */
+/* background:white; */
+/* border-radius:20px; */
+/* box-shadow:0 5px 20px rgba(0,0,0,.1); */
+/* } */
+.card{
+    background: #162544;
+    border: 1px solid rgba(212,175,55,.2);
+    color: white;
+}
+.rsvp form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,textarea{
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+/* button{ */
+/* padding:15px; */
+/* border:none; */
+/* background:#c59d5f; */
+/* color:white; */
+/* border-radius:10px; */
+/* cursor:pointer; */
+/* font-size:1rem; */
+/* } */
+.card{
+    background: #162544;
+    border: 1px solid rgba(212,175,55,.2);
+    color: white;
+}
+.music-btn{
+position:fixed;
+right:20px;
+bottom:20px;
+width:60px;
+height:60px;
+border-radius:50%;
+font-size:24px;
+z-index:999;
+}
+h1{
+    color: var(--gold);
+}
+
+h2{
+    color: #F5D97B;
+}
+
+footer{
+    background:#081221;
+    color:white;
+}
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(10px);
+}
+}
+
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Aram & Anna</h1>
+<p>We Are Getting Married</p>
+<p>20 September 2026</p>
+<div class="scroll">▼ Scroll Down ▼</div>
+</div>
+</section>
+
+<section class="countdown fade">
+<h1>Countdown To Our Wedding</h1>
+
+<div class="timer">
+
+<div class="box">
+<h2 id="days">0</h2>
+<p>Days</p>
+</div>
+
+<div class="box">
+<h2 id="hours">0</h2>
+<p>Hours</p>
+</div>
+
+<div class="box">
+<h2 id="minutes">0</h2>
+<p>Minutes</p>
+</div>
+
+<div class="box">
+<h2 id="seconds">0</h2>
+<p>Seconds</p>
+</div>
+
+</div>
+</section>
+
+<section class="couple fade">
+
+<h1>The Happy Couple</h1>
+
+<div class="images">
+
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800">
+
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800">
+
+</div>
+
+</section>
+
+<section class="details fade">
+
+<h1>Wedding Details</h1>
+
+<div class="card">
+
+<h2>Date</h2>
+<p>20 September 2026</p>
+
+<br>
+
+<h2>Time</h2>
+<p>18:00 PM</p>
+
+<br>
+
+<h2>Location</h2>
+<p>Yerevan, Armenia</p>
+
+<br>
+
+<a href="https://maps.google.com" target="_blank">
+<button>Open Map</button>
+</a>
+
+</div>
+
+</section>
+
+<section class="rsvp fade">
+
+<h1>RSVP</h1>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Email">
+
+<textarea rows="5" placeholder="Message"></textarea>
+
+<button type="submit">
+Confirm Attendance
+</button>
+
+</form>
+
+</section>
+
+<footer>
+
+Made With ❤️ For Our Special Day
+
+</footer>
+
+<script>
+
+const weddingDate =
+new Date("September 20, 2026 18:00:00").getTime();
+
+setInterval(()=>{
+
+const now=new Date().getTime();
+
+const distance=weddingDate-now;
+
+const days=Math.floor(distance/(1000*60*60*24));
+
+const hours=Math.floor(
+(distance%(1000*60*60*24))
+/
+(1000*60*60)
+);
+
+const minutes=Math.floor(
+(distance%(1000*60*60))
+/
+(1000*60)
+);
+
+const seconds=Math.floor(
+(distance%(1000*60))
+/
+1000
+);
+
+document.getElementById("days").innerHTML=days;
+document.getElementById("hours").innerHTML=hours;
+document.getElementById("minutes").innerHTML=minutes;
+document.getElementById("seconds").innerHTML=seconds;
+
+},1000);
+
+function toggleMusic(){
+
+const music=document.getElementById("music");
+
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+
+}
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
